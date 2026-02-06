@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVENIR PRO - Finance & Gestion Intelligente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #C8A561;
+            --navy: #1a2332;
+            --dark-navy: #0f1419;
+            --green: #2d7a5f;
+            --light-green: #3d9a7f;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-gray: #6b7280;
+            --accent-blue: #3b82f6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+            color: var(--navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 35, 50, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(200, 165, 97, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .logo-text .pro {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .btn-nav {
+            background: linear-gradient(135deg, var(--gold), #d4b574);
+            color: var(--navy);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(200, 165, 97, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark-navy) 0%, var(--navy) 50%, #243447 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(200, 165, 97, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(45, 122, 95, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 .highlight {
+            background: linear-gradient(135deg, var(--gold), var(--light-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), #d4b574);
+            color: var(--navy);
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(200, 165, 97, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid var(--gold);
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(200, 165, 97, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .dashboard-preview {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(200, 165, 97, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .chart-container {
+            background: linear-gradient(135deg, rgba(200, 165, 97, 0.1), rgba(45, 122, 95, 0.1));
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+            height: 150px;
+            margin-top: 1rem;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(180deg, var(--gold), var(--green));
+            border-radius: 8px 8px 0 0;
+            animation: growBar 2s ease-out;
+        }
+
+        @keyframes growBar {
+            from { height: 0; }
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(200, 165, 97, 0.2);
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .section-header .highlight {
+            color: var(--green);
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: var(--light-gray);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .problem-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .problem-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), var(--green));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-card h3 {
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .problem-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        .key-message {
+            background: linear-gradient(135deg, var(--navy), var(--dark-navy));
+            color: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .key-message::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(200, 165, 97, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .key-message p {
+            font-size: 2rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .key-message .highlight {
+            color: var(--gold);
+        }
+
+        /* Solution Section */
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .solution-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 3px solid var(--gold);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .solution-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(200, 165, 97, 0.2), rgba(45, 122, 95, 0.2));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .solution-card h3 {
+            font-size: 1.4rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .solution-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* AI Date Section */
+        .ai-date-section {
+            background: linear-gradient(135deg, var(--navy), var(--dark-navy));
+            color: var(--white);
+        }
+
+        .ai-date-section .section-header h2,
+        .ai-date-section .section-header p {
+            color: var(--white);
+        }
+
+        .conversation-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .conversation-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(200, 165, 97, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .user-message, .ai-message {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-radius: 16px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .user-message {
+            background: rgba(200, 165, 97, 0.15);
+            border-left: 4px solid var(--gold);
+        }
+
+        .ai-message {
+            background: rgba(45, 122, 95, 0.15);
+            border-left: 4px solid var(--green);
+        }
+
+        .message-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+        }
+
+        .ai-message .message-label {
+            color: var(--light-green);
+        }
+
+        .message-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .insights-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .insights-list li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .insights-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* Features Section */
+        .features-section {
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, var(--light-gray), var(--white));
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--green));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--gold), var(--green));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background: var(--light-gray);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border: 3px solid var(--gold);
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pricing-badge {
+            background: linear-gradient(135deg, var(--gold), var(--green));
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-period {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--green);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .services-section {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin-top: 3rem;
+        }
+
+        .services-section h3 {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--light-gray);
+            border-radius: 12px;
+        }
+
+        .service-icon {
+            font-size: 2rem;
+        }
+
+        .service-item h4 {
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-item p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Case Study Section */
+        .case-study-section {
+            background: linear-gradient(135deg, var(--navy), var(--dark-navy));
+            color: var(--white);
+        }
+
+        .case-study-section .section-header h2,
+        .case-study-section .section-header p {
+            color: var(--white);
+        }
+
+        .case-study-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(200, 165, 97, 0.3);
+            border-radius: 24px;
+            padding: 4rem;
+        }
+
+        .case-company {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(200, 165, 97, 0.3);
+        }
+
+        .company-logo {
+            width: 80px;
+            height: 80px;
+            background: rgba(200, 165, 97, 0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .company-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .company-info p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .case-journey {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .journey-step {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .step-label {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .journey-step h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .journey-step p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 2px solid rgba(200, 165, 97, 0.3);
+        }
+
+        .result-metric {
+            text-align: center;
+        }
+
+        .result-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+        }
+
+        /* Security Section */
+        .security-section {
+            background: var(--white);
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .security-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .security-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, rgba(200, 165, 97, 0.2), rgba(45, 122, 95, 0.2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .security-item h3 {
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .security-item p {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--gold), var(--green));
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta {
+            background: var(--white);
+            color: var(--navy);
+            padding: 1.2rem 3rem;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-navy);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(200, 165, 97, 0.2);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(200, 165, 97, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-container">
+                <div class="logo-text">AVENIR <span class="pro">PRO</span></div>
+            </div>
+            <div class="nav-links">
+                <a href="#solution">Solution</a>
+                <a href="#fonctionnalites">Fonctionnalités</a>
+                <a href="#tarifs">Tarifs</a>
+                <a href="#contact" class="btn-nav">Démarrer</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>L'IA qui comprend votre entreprise <span class="highlight">aujourd'hui</span> pour anticiper <span class="highlight">demain</span></h1>
+                <p>Analyse financière en temps réel, prévision stratégique et détection d'opportunités pour les professionnels.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">Tester gratuitement</a>
+                    <a href="#solution" class="btn-secondary">Découvrir la plateforme</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="dashboard-preview">
+                    <div class="chart-container">
+                        <div class="chart-bars">
+                            <div class="bar" style="height: 60%;"></div>
+                            <div class="bar" style="height: 85%;"></div>
+                            <div class="bar" style="height: 70%;"></div>
+                            <div class="bar" style="height: 95%;"></div>
+                            <div class="bar" style="height: 78%;"></div>
+                            <div class="bar" style="height: 88%;"></div>
+                        </div>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-value">+24%</div>
+                            <div class="metric-label">Croissance prévue</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">87%</div>
+                            <div class="metric-label">Précision IA</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">12</div>
+                            <div class="metric-label">Opportunités détectées</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">€2.4M</div>
+                            <div class="metric-label">Trésorerie optimisée</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Les défis des <span class="highlight">dirigeants</span> d'aujourd'hui</h2>
+                <p>Dans un environnement économique volatil, prendre les bonnes décisions devient un défi quotidien</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">📊</div>
+                    <h3>Manque de visibilité</h3>
+                    <p>Les tableaux de bord classiques expliquent le passé mais n'anticipent pas l'avenir. Difficile de piloter avec le rétroviseur.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🌍</div>
+                    <h3>Impact des marchés</h3>
+                    <p>Taux de change, inflation, géopolitique... autant de facteurs externes qui impactent votre entreprise sans que vous puissiez les prévoir.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🧩</div>
+                    <h3>Données fragmentées</h3>
+                    <p>Entre la banque, la compta et les prévisions, vos données sont dispersées. Impossible d'avoir une vision complète et cohérente.</p>
+                </div>
+            </div>
+            <div class="key-message">
+                <p>Aujourd'hui, les chiffres expliquent le <span class="highlight">passé</span>.<br>Notre IA anticipe <span class="highlight">l'avenir</span>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution">
+        <div class="container">
+            <div class="section-header">
+                <h2>Votre <span class="highlight">DAF augmenté</span> par l'IA</h2>
+                <p>Une plateforme intelligente qui centralise, analyse et anticipe pour vous</p>
+            </div>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">🔗</div>
+                    <h3>Connexion bancaire</h3>
+                    <p>Synchronisez vos comptes professionnels en toute sécurité pour une vision temps réel de vos flux.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">📈</div>
+                    <h3>Synchronisation comptable</h3>
+                    <p>Intégration native avec vos outils comptables pour une cohérence parfaite des données.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">🤖</div>
+                    <h3>Analyse continue</h3>
+                    <p>L'IA analyse en permanence vos données et les croise avec les tendances du marché.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">🔮</div>
+                    <h3>Prévisionnel dynamique</h3>
+                    <p>Des projections financières qui s'ajustent automatiquement à l'évolution de votre activité.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">🎯</div>
+                    <h3>Scénarios personnalisés</h3>
+                    <p>Simulez différentes hypothèses et mesurez leur impact sur votre trésorerie.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">💡</div>
+                    <h3>Recommandations IA</h3>
+                    <p>Recevez des conseils actionnables adaptés à votre stratégie et vos objectifs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Date Section -->
+    <section class="ai-date-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Le "rendez-vous" avec <span class="highlight">votre IA</span></h2>
+                <p>Partagez votre vision, l'IA adapte son analyse à vos objectifs</p>
+            </div>
+            <div class="conversation-container">
+                <div class="conversation-box">
+                    <div class="user-message">
+                        <div class="message-label">👤 VOUS</div>
+                        <div class="message-content">
+                            "Je souhaite développer mon activité à l'international dans les 12 prochains mois, principalement en Europe et potentiellement aux États-Unis."
+                        </div>
+                    </div>
+                    <div class="ai-message">
+                        <div class="message-label">🤖 AVENIR PRO IA</div>
+                        <div class="message-content">
+                            <strong>Excellente stratégie ! Voici mon analyse personnalisée :</strong>
+                            <ul class="insights-list">
+                                <li><strong>Impact trésorerie :</strong> Besoin estimé de 450K€ sur 18 mois compte tenu de vos flux actuels</li>
+                                <li><strong>Risque de change :</strong> EUR/USD volatil (+12% sur 6 mois). Je recommande une couverture à 60% sur 12 mois</li>
+                                <li><strong>Opportunité détectée :</strong> Subventions export disponibles (jusqu'à 80K€) - deadline dans 45 jours</li>
+                                <li><strong>Géopolitique :</strong> Tensions commerciales USA-UE à surveiller - je vous alerte en cas d'évolution</li>
+                                <li><strong>Prochaine étape :</strong> Simulation de 3 scénarios de développement avec impact financier détaillé</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <p style="text-align: center; font-size: 1.2rem; opacity: 0.9;">
+                    L'IA s'adapte à <strong>votre vision</strong>, vos <strong>contraintes</strong> et vos <strong>ambitions</strong> pour vous fournir des analyses vraiment personnalisées.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="fonctionnalites" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fonctionnalités <span class="highlight">intelligentes</span></h2>
+                <p>Des outils puissants pour piloter votre entreprise avec confiance</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Analyse en temps réel</h3>
+                    <p>Vos données bancaires et comptables synchronisées et analysées en continu pour une vision instantanée de votre santé financière.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎲</div>
+                    <h3>Prévisionnels intelligents</h3>
+                    <p>L'IA génère des prévisions précises en croisant vos données historiques avec les tendances macroéconomiques actuelles.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚨</div>
+                    <h3>Alertes de risques</h3>
+                    <p>Soyez prévenu immédiatement des risques potentiels : tension de trésorerie, volatilité du change, évolutions réglementaires.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Détection d'opportunités</h3>
+                    <p>L'IA identifie les opportunités d'optimisation, de financement, de subventions ou de développement adaptées à votre profil.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Scénarios de croissance</h3>
+                    <p>Simulez différentes hypothèses stratégiques et visualisez leur impact sur votre trésorerie, rentabilité et développement.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Recommandations de couverture</h3>
+                    <p>Recevez des conseils personnalisés pour vous protéger contre les risques de change, de taux ou de matières premières.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="tarifs" class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Des <span class="highlight">offres</span> adaptées à votre croissance</h2>
+                <p>Commencez gratuitement, évoluez à votre rythme</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <span class="pricing-badge">FREEMIUM</span>
+                    <h3>Découverte</h3>
+                    <div class="pricing-price">Gratuit</div>
+                    <div class="pricing-period">Pour toujours</div>
+                    <ul class="pricing-features">
+                        <li>Connexion des comptes bancaires</li>
+                        <li>Analyse basique de trésorerie</li>
+                        <li>Indicateurs clés de performance</li>
+                        <li>Dashboard temps réel</li>
+                        <li>Support par email</li>
+                    </ul>
+                    <a href="#" class="btn-primary" style="width: 100%; text-align: center;">Commencer gratuitement</a>
+                </div>
+                <div class="pricing-card featured">
+                    <span class="pricing-badge">POPULAIRE</span>
+                    <h3>Professionnel</h3>
+                    <div class="pricing-price">149€</div>
+                    <div class="pricing-period">par mois</div>
+                    <ul class="pricing-features">
+                        <li>Tout le plan Découverte</li>
+                        <li>Prévisionnels avancés IA</li>
+                        <li>Scénarios multiples illimités</li>
+                        <li>Coach IA stratégique conversationnel</li>
+                        <li>Alertes personnalisées en temps réel</li>
+                        <li>Analyse macroéconomique</li>
+                        <li>Recommandations de couverture</li>
+                        <li>Support prioritaire</li>
+                    </ul>
+                    <a href="#" class="btn-primary" style="width: 100%; text-align: center;">Démarrer l'essai gratuit</a>
+                </div>
+                <div class="pricing-card">
+                    <span class="pricing-badge">ENTREPRISE</span>
+                    <h3>Premium</h3>
+                    <div class="pricing-price">Sur mesure</div>
+                    <div class="pricing-period">Contactez-nous</div>
+                    <ul class="pricing-features">
+                        <li>Tout le plan Professionnel</li>
+                        <li>Multi-entités et consolidation</li>
+                        <li>API et intégrations avancées</li>
+                        <li>Accompagnement dédié</li>
+                        <li>Formation équipe</li>
+                        <li>SLA garanti</li>
+                        <li>Analyses sur mesure</li>
+                        <li>Account manager dédié</li>
+                    </ul>
+                    <a href="#" class="btn-secondary" style="width: 100%; text-align: center;">Nous contacter</a>
+                </div>
+            </div>
+
+            <div class="services-section">
+                <h3>Services complémentaires</h3>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <div class="service-icon">💱</div>
+                        <div>
+                            <h4>Courtage en couverture</h4>
+                            <p>Protégez-vous contre les risques de change, taux et matières premières avec nos solutions de couverture partenaires.</p>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">🎓</div>
+                        <div>
+                            <h4>Accompagnement premium</h4>
+                            <p>Bénéficiez de l'expertise de nos analystes financiers pour des recommandations personnalisées et un suivi rapproché.</p>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">🔧</div>
+                        <div>
+                            <h4>Intégrations sur mesure</h4>
+                            <p>Connectez AVENIR PRO à vos outils métiers spécifiques pour une automatisation totale de vos processus financiers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study Section -->
+    <section class="case-study-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Cas d'usage <span class="highlight">concret</span></h2>
+                <p>Comment AVENIR PRO transforme la gestion financière des PME</p>
+            </div>
+            <div class="case-study-container">
+                <div class="case-company">
+                    <div class="company-logo">🏭</div>
+                    <div class="company-info">
+                        <h3>TechMéca Solutions</h3>
+                        <p>PME industrielle • 45 employés • CA 8M€ • Composants électroniques</p>
+                    </div>
+                </div>
+
+                <div class="case-journey">
+                    <div class="journey-step">
+                        <div class="step-label">ÉTAPE 1 - CONNEXION</div>
+                        <h4>Onboarding en 10 minutes</h4>
+                        <p>TechMéca connecte ses 3 comptes bancaires professionnels et synchronise son logiciel comptable. L'IA commence immédiatement à analyser 24 mois d'historique.</p>
+                    </div>
+
+                    <div class="journey-step">
+                        <div class="step-label">ÉTAPE 2 - OBJECTIFS</div>
+                        <h4>Vision stratégique partagée</h4>
+                        <p>Le dirigeant échange avec l'IA : "Je veux sécuriser ma trésorerie et développer mes ventes à l'export en Allemagne et Espagne sur les 18 prochains mois."</p>
+                    </div>
+
+                    <div class="journey-step">
+                        <div class="step-label">ÉTAPE 3 - ANALYSE</div>
+                        <h4>Détection des risques</h4>
+                        <p>L'IA identifie une exposition significative au risque EUR/USD (35% des achats en dollars). Elle alerte également sur une tension de trésorerie prévisible en Q3 due à la saisonnalité.</p>
+                    </div>
+
+                    <div class="journey-step">
+                        <div class="step-label">ÉTAPE 4 - SOLUTIONS</div>
+                        <h4>Recommandations actionnables</h4>
+                        <p>AVENIR PRO propose une solution de couverture change adaptée et détecte une opportunité de financement BPI export à taux préférentiel. Le dirigeant est mis en relation avec les partenaires appropriés.</p>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-metric">
+                        <div class="result-value">180K€</div>
+                        <div class="result-label">Risque de change évité</div>
+                    </div>
+                    <div class="result-metric">
+                        <div class="result-value">15%</div>
+                        <div class="result-label">Amélioration trésorerie</div>
+                    </div>
+                    <div class="result-metric">
+                        <div class="result-value">120K€</div>
+                        <div class="result-label">Financement obtenu</div>
+                    </div>
+                    <div class="result-metric">
+                        <div class="result-value">95%</div>
+                        <div class="result-label">Précision prévisionnelle</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="security-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sécurité & <span class="highlight">conformité</span></h2>
+                <p>Votre confiance est notre priorité absolue</p>
+            </div>
+            <div class="security-grid">
+                <div class="security-item">
+                    <div class="security-icon">🔒</div>
+                    <h3>Sécurité bancaire</h3>
+                    <p>Connexions sécurisées via des agrégateurs certifiés PSD2. Nous ne stockons jamais vos identifiants bancaires.</p>
+                </div>
+                <div class="security-item">
+                    <div class="security-icon">🔐</div>
+                    <h3>Chiffrement total</h3>
+                    <p>Toutes vos données sont chiffrées de bout en bout (AES-256) en transit et au repos. Hébergement souverain en France.</p>
+                </div>
+                <div class="security-item">
+                    <div class="security-icon">✅</div>
+                    <h3>Conformité RGPD</h3>
+                    <p>Respect strict du RGPD et des normes européennes. Vous gardez le contrôle total de vos données.</p>
+                </div>
+                <div class="security-item">
+                    <div class="security-icon">🎯</div>
+                    <h3>Transparence IA</h3>
+                    <p>Algorithmes explicables : vous comprenez toujours pourquoi l'IA fait telle ou telle recommandation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Prêt à anticiper votre avenir ?</h2>
+            <p>Testez l'IA gratuitement et découvrez ce que votre entreprise pourrait devenir</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-cta">Démarrer gratuitement</a>
+                <a href="#" class="btn-cta" style="background: transparent; color: white; border: 2px solid white;">Réserver une démo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>AVENIR PRO</h4>
+                <p>Finance & Gestion Intelligente</p>
+                <p style="margin-top: 1rem;">L'IA qui transforme votre vision en stratégie financière.</p>
+                <div class="social-links">
+                    <a href="#">𝕏</a>
+                    <a href="#">in</a>
+                    <a href="#">f</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Produit</h4>
+                <ul>
+                    <li><a href="#">Fonctionnalités</a></li>
+                    <li><a href="#">Tarifs</a></li>
+                    <li><a href="#">Cas clients</a></li>
+                    <li><a href="#">Intégrations</a></li>
+                    <li><a href="#">API</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Ressources</h4>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Guide de l'export</a></li>
+                    <li><a href="#">Webinaires</a></li>
+                    <li><a href="#">Centre d'aide</a></li>
+                    <li><a href="#">Documentation API</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Entreprise</h4>
+                <ul>
+                    <li><a href="#">À propos</a></li>
+                    <li><a href="#">Carrières</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Presse</a></li>
+                    <li><a href="#">Partenaires</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Légal</h4>
+                <ul>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">Confidentialité</a></li>
+                    <li><a href="#">CGU</a></li>
+                    <li><a href="#">Cookies</a></li>
+                    <li><a href="#">Sécurité</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AVENIR PRO. Tous droits réservés. • Fait avec ❤️ pour les entrepreneurs</p>
+        </div>
+    </footer>
+</body>
+</html>
